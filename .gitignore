@@ -1,0 +1,4 @@
+sample.log
+my-backups/
+test-data/
+*.tar.gz
