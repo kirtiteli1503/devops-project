@@ -1,0 +1,2 @@
+# Backup every night at 2:00 AM
+0 2 * * * /bin/bash /path/to/02-backup-clean/backup.sh /path/to/folder $HOME/backups 7 >> $HOME/backup-cron.log 2>&1
