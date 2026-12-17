@@ -1,0 +1,20 @@
+groups:
+  - name: app-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="my-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "The app is not responding to Prometheus"
+
+      - alert: HighErrorRate
+        expr: >
+          sum(rate(http_requests_total{status=~"5.."}[1m]))
+          / sum(rate(http_requests_total[1m])) > 0.2
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 20% of requests are failing (HTTP 5xx)"
